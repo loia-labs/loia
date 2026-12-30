@@ -1,6 +1,6 @@
 # loia
 
-Zero-std, pure C++23 module foundational vocabulary library for `engrave-music`.
+Zero-std, pure C++23 module foundational vocabulary library.
 
 See [docs/contracts.md](docs/contracts.md) for value, comparison, hashing, relocation, and incomplete-type contracts, and [CHANGELOG.md](CHANGELOG.md) for release history.
 

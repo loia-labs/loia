@@ -24,7 +24,7 @@ module;
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 //
-// Adaptation notes for engrave-music/loia:
+// Adaptation notes for loia-labs/loia:
 // - Supports both f32 (binary32) and f64 (binary64), finite inputs only (caller handles NaN/Inf).
 // - Output format matches std::to_chars(..., std::chars_format::general):
 //   fixed notation for -4 <= sci_exp < 6, lowercase 'e', explicit '+'/'-' sign,

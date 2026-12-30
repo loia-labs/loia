@@ -22,7 +22,7 @@
 
 - **Zero C++ standard library includes**: All non-STL module interfaces under `modules/` and implementation files under `src/` never include C++ standard library headers. Type traits and primitives use compiler builtins directly; `src/` includes only minimal OS/C/SIMD headers in Global Module Fragments (`module;`).
 - **Zero macros in module interfaces**: Every `loia.*` module interface is macro-free C++23. Companion preprocessor macros live strictly in three zero-include headers under `include/loia/macros/{assert,try,test}.h` backed by exported `loia::macro_rt` / `loia::test::macro_rt`.
-- **Toolchain context**: `engrave-music` builds exclusively with hermetic `xclang` (Clang 23 + bundled `libc++` + `compiler-rt` + `lld`, Itanium ABI across both `x86_64-w64-mingw32` UCRT on Windows and `x86_64-unknown-linux-gnu` glibc on Linux — neither MSVC STL nor GCC `libstdc++` is used), while progressively migrating away from `libc++` to `loia`.
+- **Toolchain context**: `loia-labs` builds exclusively with hermetic `xclang` (Clang 23 + bundled `libc++` + `compiler-rt` + `lld`, Itanium ABI across both `x86_64-w64-mingw32` UCRT on Windows and `x86_64-unknown-linux-gnu` glibc on Linux — neither MSVC STL nor GCC `libstdc++` is used), while progressively migrating away from `libc++` to `loia`.
 - **Why core `loia` exposes `==`, `!=`, `<`, `<=`, `>`, `>=` and isolates STL magic in opt-in bridges**:
   1. Including `<compare>` in `xclang`'s bundled `libc++` pulls 82 headers, 1,896 preprocessed lines, and 1,660 macros (+60.7 ms/TU on Windows).
   2. Defining a shadow `std::strong_ordering` inside `namespace std` fails in both include orders against `libc++`'s `std::__1::strong_ordering` and risks ABI mismatch across translation units.
